@@ -29,6 +29,8 @@ class FHEContext {
         std::string key_switch_technique = "";
         std::vector<uint32_t> level_budget = {};
         std::vector<int32_t> global_rots = {};
+        uint32_t composite_degree = 1;
+        uint32_t register_word_size = 0;  // For COMPOSITESCALINGAUTO: target word size (0 = default)
     };
 
     explicit FHEContext(const Params&);
@@ -113,6 +115,7 @@ class FHEContext {
     std::unique_ptr<Impl> pimpl_;
     uint32_t slots_ = 0;
     usint depth_ = 0;
+    uint32_t composite_degree_ = 1;
 };
 
 } // namespace fheproj
